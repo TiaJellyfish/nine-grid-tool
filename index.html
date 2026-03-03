@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>九宫格图片切割工具</title>
+    <meta
+      name="description"
+      content="在线九宫格图片切割：上传图片后自动均分 3×3，实时预览，支持单张下载与一键打包下载。"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">9</div>
+          <div class="brand__text">
+            <div class="brand__title">九宫格图片切割</div>
+            <div class="brand__subtitle">上传 → 自动切割 → 预览 → 下载</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="btnReset" class="btn btn--ghost" type="button" disabled>清空</button>
+          <button id="btnZip" class="btn btn--primary" type="button" disabled>一键打包下载</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main">
+      <section class="card">
+        <div class="card__header">
+          <h2 class="card__title">上传图片</h2>
+          <p class="card__hint">
+            支持 PNG/JPG/WebP；可拖拽上传；最大 <strong id="maxSizeText">10MB</strong>。
+          </p>
+        </div>
+
+        <div
+          id="dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="拖拽图片到此处或点击选择文件"
+        >
+          <input
+            id="fileInput"
+            class="dropzone__input"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+          />
+          <div class="dropzone__content">
+            <div class="dropzone__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path
+                  fill="currentColor"
+                  d="M19 15v4H5v-4H3v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4zM11 16h2V8h3l-4-5-4 5h3z"
+                />
+              </svg>
+            </div>
+            <div class="dropzone__text">
+              <div class="dropzone__title">拖拽图片到这里</div>
+              <div class="dropzone__subtitle">或点击选择文件</div>
+            </div>
+            <div class="dropzone__meta" id="fileMeta" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="status" aria-live="polite">
+          <div id="statusText" class="status__text">等待上传图片。</div>
+          <div id="statusProgress" class="status__progress" hidden>
+            <div class="status__bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="status__barFill" style="width: 0%"></div>
+            </div>
+            <div id="statusPct" class="status__pct">0%</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid grid--2">
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">原图预览</h2>
+            <p class="card__hint" id="origInfo">未选择图片</p>
+          </div>
+          <div class="preview">
+            <img id="origPreview" class="preview__img" alt="原始图片预览" />
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card__header">
+            <h2 class="card__title">九宫格预览</h2>
+            <p class="card__hint" id="tilesInfo">将自动切割为 3×3，共 9 张</p>
+          </div>
+          <div id="tilesGrid" class="tiles" aria-live="polite"></div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__tip">
+          所有处理均在本地浏览器完成，不会上传到服务器。
+        </div>
+      </div>
+    </footer>
+
+    <!-- ZIP 打包依赖（浏览器端） -->
+    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>
